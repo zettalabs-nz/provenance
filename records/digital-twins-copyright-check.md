@@ -1,7 +1,7 @@
 # Digital-Twins (EDDIE): CI check for copyright notices, and the missing notices
 
 - Upstream: https://github.com/GeospatialResearch/Digital-Twins (AGPL-3.0)
-- Contribution: issue https://github.com/GeospatialResearch/Digital-Twins/issues/372 (offered on 2026-12-04; the maintainers welcomed a pull request against `master` on 2026-12-15); pull request from branch `372-add-linting-check-for-copyright-notices` of https://github.com/zettalabs-nz/Digital-Twins
+- Contribution: issue https://github.com/GeospatialResearch/Digital-Twins/issues/372 (offered on 2026-12-04; the maintainers welcomed a pull request against `master` on 2026-12-15); pull request https://github.com/GeospatialResearch/Digital-Twins/pull/527 (opened 2026-12-18) from branch `372-add-linting-check-for-copyright-notices` of https://github.com/zettalabs-nz/Digital-Twins; status as of 2026-12-18: open
 - Kind: non-trivial
 
 ## The problem
@@ -15,6 +15,7 @@ A standard-library script, `.github/scripts/check_copyright_notices.py`, run by 
 ## Verification
 
 - A local test script (22 cases, macOS arm64, Python 3.12): a missing notice, a malformed notice, a reversed range, a stale year, the New Year in New Zealand time and in UTC, Windows line endings, a file name with non-ASCII characters, missing time zone data, and a depth-2 clone of a merge commit as the workflow checks it out. All 22 pass.
+- GitHub Actions on the fork, 2026-12-18, before the pull request was opened: step 1 reported 0 of 53 files failing and step 2 0 of 11 (https://github.com/zettalabs-nz/Digital-Twins/actions/runs/50265324388).
 - On the upstream trees: `master` 9 of 51 files fail; the branch 0 of 53, and 0 of 11 on its own changes; the `v5-integration` branch 17 of 90 (the nine plus eight new test files, offered as a separate pull request).
 
 ## Dead ends
